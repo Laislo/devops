@@ -17,5 +17,5 @@ res.end('Hello World!\nEz egy egyszeru Node.js szerver.');
 
 // A szerver elinditasa a megadott porton es hosztneven
 server.listen(port, hostname, () => {
-  console.log(`A szerver fut a http://${hostname}:${port}/ címen`);
+  console.log(`A szerver fut a http://${hostname}:${port}/ cimen`);
 });
