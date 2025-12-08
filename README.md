@@ -49,3 +49,31 @@ http://localhost:8080
 ```bash
 docker run -d -p 8080:8080 --name r62400-hello-container r62400-devops:v1
 ```
+### 4. CD - Felhő szolgáltatás használata
+
+**Microsoft Azure**
+(Szolgáltatás: **Azure App Service for Containers** - Linux OS)
+
+### Deploy Lépések (röviden)
+
+1.  **Image forrásának előkészítése:** Az alkalmazás Docker image-ének feltöltése a Docker Hub-ra a következő névvel: `<felhasználónév>/r62400-devops:v1`.
+Docker Image feltöltése: A korábban elkészített image-et (r62400-devops:v1) fel kell tölteni a Docker Hub-ra.
+
+```
+# A <felhasználónév> helyére a Docker Hub felhasználónév kerül
+docker tag r62400-devops:v1 <felhasználónév>/r62400-devops:v1
+docker push <felhasználónév>/r62400-devops:v1
+```
+2.  **Azure App Service létrehozása:** Bejelentkezés az Azure Portalra, majd egy új **Web App** (Webalkalmazás) erőforrás létrehozása.
+3.  **Futtatási beállítások:**
+    * **Publish (Közzététel):** `Docker Container`
+    * **Operációs Rendszer:** `Linux`
+    * **Díjszabás:** Kiválasztva a **Free (F1)** vagy a **Basic (B1)** ingyenes/alacsony költségű szint (Free Tier).
+    * **Image beállítása:** A **Container Settings** alatt beállítva az **Image Source** mint `Docker Hub`, és megadva az image neve (`<felhasználónév>/r62400-devops:v1`).
+4.  **Létrehozás és Elérés:** Az App Service létrehozása után az Azure lekéri az image-et a Docker Hub-ról, és elindítja a konténert a 8080-as porton.
+
+### Publikus URL
+
+Az alkalmazás az Azure által generált nyilvános URL-en érhető el. Mivel a 8080-as konténer portot az Azure automatikusan a publikus 80-as portra irányítja át, az alkalmazás a fő URL-en válaszol:
+
+Az alkalmazást nem sikerült időre életre kelteni, ezért az URL nincs itt. A feladat ezen részét nem sikerült teljes mértékben végrehajtani.
