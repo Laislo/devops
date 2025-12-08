@@ -76,6 +76,6 @@ docker push <felhasználónév>/r62400-devops:v1
 
 ### Publikus URL
 
-Az alkalmazás az Azure által generált nyilvános URL-en érhető el. Mivel a 8080-as konténer portot az Azure automatikusan a publikus 80-as portra irányítja át, az alkalmazás a fő URL-en válaszol:
+Az alkalmazás az Azure által generált nyilvános URL-en érhető el.
 
-Az alkalmazást nem sikerült időre életre kelteni, ezért az URL nincs itt. A feladat ezen részét nem sikerült teljes mértékben végrehajtani.
+http://r62400.hbdabvf8cva9d2bg.germanywestcentral.azurecontainer.io:8080/
