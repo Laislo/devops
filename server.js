@@ -1,21 +1,14 @@
-// A node.js http moduljanak importalasa
-const http = require('http');
-
-// A szerver beallitasai
-const hostname = "127.0.0.1"; // localhost
+const express = require('express');
+const app = express();
 const port = 8080;
 
-// A szerver letrehozasa. Ez a fuggveny fut le minden bejovo keresre.
-const server = http.createServer((req, res) => {
-// Beallitjuk a HTTP headert: 200 OK statuszkod es 'text/plain' tartalomtipus
-res.statusCode = 200;
-res.setHeader('Content-Type', 'text/plain');
-
-// Tartalom, amit meg akarunk jeleniteni
-res.end('Hello World!\nEz egy egyszeru Node.js szerver.');
+// A gyoker (/) utvonal kezelese
+app.get('/', (req, res) => {
+  // Valaszkent elkuldunk egy egyszeru szoveget
+  res.send('Hello World! Ez az első Express alkalmazásom.');
 });
 
-// A szerver elinditasa a megadott porton es hosztneven
-server.listen(port, hostname, () => {
-  console.log(`A szerver fut a http://${hostname}:${port}/ cimen`);
+// A szerver elinditasa a megadott porton
+app.listen(port, () => {
+  console.log(`A Hello World alkalmazás fut a http://localhost:${port} címen!`);
 });
