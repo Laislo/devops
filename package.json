@@ -1,0 +1,13 @@
+{
+  "name": "hello-world-express-app",
+  "version": "1.0.0",
+  "description": "Egyszerű Hello World alkalmazás Node.js-ben és Express-ben.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "echo \"Ez az alkalmazás nem igényel komplex build lépést. A futtatható fájl a 'server.js'.\""
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
