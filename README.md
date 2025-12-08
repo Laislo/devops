@@ -59,6 +59,8 @@ docker run -d -p 8080:8080 --name r62400-hello-container r62400-devops:v1
 1.  **Image forrásának előkészítése:** Az alkalmazás Docker image-ének feltöltése a Docker Hub-ra a következő névvel: `<felhasználónév>/r62400-devops:v1`.
 Docker Image feltöltése: A korábban elkészített image-et (r62400-devops:v1) fel kell tölteni a Docker Hub-ra.
 
+https://hub.docker.com/r/laislo/r62400-devops
+
 ```
 # A <felhasználónév> helyére a Docker Hub felhasználónév kerül
 docker tag r62400-devops:v1 <felhasználónév>/r62400-devops:v1
